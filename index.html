@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Ulang Tahun, Adellia Maharani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b1030;--plum:#2c1a4d;--rose:#f2a7c3;--lilac:#b9a6ff;--gold:#ffd9a0;--mist:#f7eefc;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--mist);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,#cover{position:relative;z-index:1}
+section{min-height:100vh;padding:12vh 7vw;display:flex;flex-direction:column;justify-content:center;max-width:980px;margin:auto}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1}
+h2{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:1.5rem;color:var(--gold)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* cover */
+#cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;text-align:center;padding:2rem;background:radial-gradient(circle at 50% 40%,var(--plum),var(--night));transition:opacity 1s,visibility 1s}
+#cover.gone{opacity:0;visibility:hidden}
+#cover p{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,4vw,1.8rem);color:var(--rose)}
+.envelope{width:120px;height:82px;background:var(--rose);border-radius:6px;position:relative;box-shadow:0 0 60px #f2a7c366;animation:float 3s ease-in-out infinite}
+.envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,#d9809f 50%) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#e690ad 50%) 100% 0/50% 100% no-repeat;border-radius:6px;clip-path:polygon(0 0,100% 0,50% 62%)}
+.envelope::after{content:"♥";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);color:#fff;font-size:1.4rem}
+@keyframes float{50%{transform:translateY(-10px)}}
+.btn{background:var(--gold);color:var(--night);border:0;border-radius:99px;padding:.9rem 2.2rem;font-weight:500;font-size:1.05rem;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}
+
+/* hero */
+#hero{text-align:center;align-items:center}
+#hero small{font-size:1.1rem;color:var(--lilac)}
+#hero h1{font-size:clamp(2.6rem,11vw,6.5rem);margin:1rem 0;background:linear-gradient(120deg,var(--mist),var(--rose) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero .age{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,3.5vw,1.8rem);color:var(--gold)}
+#hero .scroll{margin-top:3rem;color:var(--lilac);font-size:.95rem;animation:float 2.4s infinite}
+
+/* surat */
+.letter{background:#fbf3ff;color:#2a1a3f;border-radius:4px 22px 4px 22px;padding:clamp(1.6rem,5vw,3.2rem);font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.25rem);line-height:1.85;box-shadow:0 20px 60px #0007;transform:rotate(-.6deg)}
+.letter p+p{margin-top:1.1rem}
+.letter .ttd{text-align:right;font-style:italic;color:#a8456f}
+
+/* galeri */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.6rem;padding:.5rem}
+.polaroid{background:#fff;padding:.7rem .7rem 1rem;border-radius:3px;box-shadow:0 12px 30px #0008;color:#2a1a3f;text-align:center;font-family:var(--serif);font-style:italic;cursor:zoom-in;border:0;transition:transform .3s}
+.polaroid:nth-child(odd){transform:rotate(-2.5deg)}
+.polaroid:nth-child(even){transform:rotate(2deg);margin-top:1rem}
+.polaroid:hover{transform:rotate(0) scale(1.04)}
+.polaroid .ph{aspect-ratio:4/5;background:linear-gradient(135deg,var(--rose),var(--lilac));display:grid;place-items:center;overflow:hidden;font-style:normal;color:#fff;font-size:2.2rem}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid span{display:block;margin-top:.6rem;font-size:.95rem}
+#lightbox{position:fixed;inset:0;z-index:20;background:#0a0418ee;display:none;place-items:center;padding:1rem;cursor:zoom-out}
+#lightbox.on{display:grid}
+#lightbox img{max-width:100%;max-height:88vh;border-radius:6px;box-shadow:0 0 80px #f2a7c355}
+
+/* 21 alasan */
+.stars{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:.7rem;margin-bottom:1.5rem}
+.star{aspect-ratio:1;border-radius:50%;border:1px solid var(--lilac);background:#ffffff0d;color:var(--gold);font-size:1.15rem;transition:.25s}
+.star:hover{background:var(--gold);color:var(--night)}
+.star.seen{background:var(--rose);color:var(--night);border-color:var(--rose)}
+#reason{min-height:5.5rem;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,3vw,1.6rem);color:var(--mist);border-left:3px solid var(--rose);padding-left:1.2rem}
+#count{margin-top:1rem;font-size:.95rem;color:var(--lilac)}
+
+/* kue */
+#finale{text-align:center;align-items:center}
+.cake{position:relative;width:220px;margin:2.5rem auto 1.5rem}
+.layer{height:48px;border-radius:10px;position:relative}
+.l1{background:var(--rose);width:100%}
+.l2{background:var(--lilac);width:78%;margin:0 auto;border-radius:10px 10px 0 0}
+.l1::before,.l2::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:#fff;border-radius:10px 10px 50% 50%/10px 10px 14px 14px;opacity:.9}
+.candles{display:flex;justify-content:center;gap:26px;height:70px;align-items:flex-end}
+.candle{width:10px;height:42px;background:repeating-linear-gradient(45deg,#fff,#fff 6px,var(--rose) 6px,var(--rose) 12px);border-radius:3px;position:relative}
+.flame{position:absolute;left:50%;top:-24px;width:14px;height:22px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 75%,#fff 10%,var(--gold) 45%,#ff8a3d 80%);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 28px 8px #ffb55a88;animation:flick .25s infinite alternate;transition:opacity .4s}
+.out .flame{opacity:0;animation:none}
+.smoke{position:absolute;left:50%;top:-30px;width:3px;height:0;background:#ffffff55;border-radius:3px;opacity:0}
+.out .smoke{animation:smoke 1.8s}
+@keyframes flick{to{transform:translateX(-50%) scale(1.08,.93) rotate(2deg)}}
+@keyframes smoke{0%{height:0;opacity:.7}100%{height:44px;opacity:0;transform:translateY(-30px)}}
+#wish{max-width:560px;font-family:var(--serif);font-size:clamp(1.15rem,3vw,1.5rem);opacity:0;transition:opacity 1.5s;margin-top:1.5rem}
+#wish.on{opacity:1}
+#wish b{display:block;color:var(--gold);font-size:1.5em;margin-bottom:.6rem;font-weight:600}
+#confetti{position:fixed;inset:0;z-index:15;pointer-events:none}
+footer{text-align:center;padding:3rem 1rem;color:var(--lilac);font-size:.9rem}
+#music{position:fixed;right:1rem;bottom:1rem;z-index:30;background:#ffffff22;border:1px solid var(--lilac);color:#fff;border-radius:99px;width:46px;height:46px;font-size:1.2rem;display:none;backdrop-filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<canvas id="confetti"></canvas>
+
+<div id="cover">
+  <div class="envelope"></div>
+  <p>Ada sesuatu yang sengaja kubuat<br>khusus untuk kamu…</p>
+  <button class="btn" id="open">Buka kejutannya</button>
+</div>
+
+<main>
+  <section id="hero">
+    <small>Hari ini milik seseorang yang sangat istimewa</small>
+    <h1>Selamat Ulang Tahun,<br><span id="nm"></span></h1>
+    <div class="age" id="age"></div>
+    <div class="scroll">gulir ke bawah ↓</div>
+  </section>
+
+  <section id="surat">
+    <h2>Sebuah surat untukmu</h2>
+    <div class="letter" id="letter"></div>
+  </section>
+
+  <section id="galeri">
+    <h2>Potongan cerita kita</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="alasan">
+    <h2>21 alasan aku sayang kamu</h2>
+    <div class="stars" id="stars"></div>
+    <div id="reason">Ketuk satu bintang…</div>
+    <div id="count"></div>
+  </section>
+
+  <section id="finale">
+    <h2>Saatnya membuat permohonan</h2>
+    <div class="cake" id="cake">
+      <div class="candles" id="candles">
+        <div class="candle"><i class="flame"></i><i class="smoke"></i></div>
+        <div class="candle"><i class="flame"></i><i class="smoke"></i></div>
+        <div class="candle"><i class="flame"></i><i class="smoke"></i></div>
+      </div>
+      <div class="layer l2"></div><div class="layer l1"></div>
+    </div>
+    <button class="btn" id="blow">Tiup lilinnya 🕯️</button>
+    <div id="wish"></div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+
+<div id="lightbox"><img alt=""></div>
+<button id="music" aria-label="Putar atau jeda musik">♪</button>
+
+<script>
+/* =====================  EDIT BAGIAN INI SAJA  ===================== */
+const CONFIG = {
+  nama: "Adellia Maharani",
+  tahunLahir: 2005,
+  umur: 21,                 // umur yang bertambah sekarang
+  dariKamu: "Pacarmu",      // ganti dengan namamu
+  musik: "",                // contoh: "musik.mp3" (taruh file di folder yang sama), kosongkan jika tidak ada
+  foto: [                   // taruh foto di folder "foto/" lalu sesuaikan nama file & keterangannya
+    {src:"foto/7.jpeg", cap:"Awal dari semuanya"},
+    {src:"foto/2.jpeg", cap:"Senyum favoritku"},
+    {src:"foto/3.jpeg", cap:"Hari yang tak terlupa"},
+    {src:"foto/6.jpeg", cap:"Kita dan tawa kita"},
+    {src:"foto/5.jpeg", cap:"Kamu, apa adanya"},
+    {src:"foto/4.jpeg", cap:"Masih banyak cerita lagi"}
+  ],
+  surat: [
+    "Adel sayang,",
+    "Hari ini dunia kedatangan {umur} tahun versi terbaik dari kamu. Aku bersyukur banget, dari sekian banyak orang di dunia ini, aku dikasih kesempatan untuk mengenal dan menyayangi kamu.",
+    "Kamu itu bukan cuma cantik di mata. Kamu hangat, kamu kuat, dan kamu punya cara sendiri untuk bikin hari-hari yang berat jadi terasa lebih ringan. Sejak ada kamu, hal-hal kecil jadi punya arti.",
+    "Lahir di tahun 2005, kamu tumbuh jadi perempuan hebat yang sering nggak sadar betapa berharganya dirinya. Hari ini aku mau bilang: kamu cukup, kamu berharga, dan kamu dicintai, persis seperti kamu sekarang.",
+    "Semoga di usia yang baru ini, semua doa baikmu satu per satu terkabul, langkahmu selalu dimudahkan, dan kamu selalu dikelilingi orang-orang yang tulus. Dan kalau boleh, aku mau tetap jadi salah satunya.",
+    "Terima kasih sudah jadi kamu. Aku sayang kamu, hari ini dan seterusnya."
+  ],
+  alasan: [
+    "Senyummu bisa memperbaiki hariku, bahkan di hari terburukku.",
+    "Kamu mendengarkan dengan sungguh-sungguh, bukan sekadar menunggu giliran bicara.",
+    "Tawamu menular, dan aku selalu ingin jadi penyebabnya.",
+    "Kamu tetap lembut walau dunia kadang keras.",
+    "Cara kamu peduli sama hal-hal kecil.",
+    "Kamu pekerja keras, dan aku bangga banget sama itu.",
+    "Kamu bikin aku ingin jadi orang yang lebih baik.",
+    "Matamu, jujur, aku bisa tenggelam di sana.",
+    "Kamu bisa jadi serius dan konyol di waktu yang tepat.",
+    "Kamu sabar menghadapi aku, yang kadang menyebalkan.",
+    "Suaramu adalah suara favoritku.",
+    "Kamu berani bermimpi besar.",
+    "Pelukanmu terasa seperti pulang.",
+    "Kamu tulus, dan itu langka.",
+    "Kamu tahu cara menenangkan aku tanpa banyak kata.",
+    "Kamu selalu ada, bahkan saat aku nggak minta.",
+    "Cara kamu menyebut namaku.",
+    "Kamu apa adanya, dan itu cukup lebih dari cukup.",
+    "Bersamamu, diam pun terasa nyaman.",
+    "Kamu membuat masa depan terlihat menyenangkan.",
+    "Karena kamu adalah kamu, Adellia Maharani, dan aku beruntung memilikimu."
+  ],
+  doa: "Semoga tahun ini penuh tawa, rezeki, kesehatan, dan semua yang kamu impikan. Aku akan ada di sampingmu untuk merayakannya."
+};
+/* ================================================================= */
+
+const $ = s => document.querySelector(s);
+$('#nm').textContent = CONFIG.nama.split(' ')[0] + ' ' + CONFIG.nama.split(' ')[1];
+$('#age').textContent = `${CONFIG.umur} tahun · lahir ${CONFIG.tahunLahir} · dan semakin bersinar ✨`;
+$('#letter').innerHTML = CONFIG.surat.map(t => `<p>${t.replace('{umur}', CONFIG.umur)}</p>`).join('') + `<p class="ttd">Dengan sayang,<br>${CONFIG.dariKamu}</p>`;
+$('#foot').textContent = `Dibuat dengan cinta untuk ${CONFIG.nama} · ${new Date().getFullYear()}`;
+$('#wish').innerHTML = `<b>Selamat ulang tahun, ${CONFIG.nama.split(' ')[0]} 🎂</b>${CONFIG.doa}`;
+
+/* galeri */
+const lb = $('#lightbox'), lbImg = lb.querySelector('img');
+CONFIG.foto.forEach(f => {
+  const b = document.createElement('button');
+  b.className = 'polaroid';
+  b.innerHTML = `<div class="ph">♥</div><span></span>`;
+  b.querySelector('span').textContent = f.cap;
+  const img = new Image();
+  img.alt = f.cap;
+  img.onload = () => { const ph = b.querySelector('.ph'); ph.textContent = ''; ph.appendChild(img); b.dataset.ok = 1; };
+  img.src = f.src;
+  b.onclick = () => { if (!b.dataset.ok) return; lbImg.src = f.src; lbImg.alt = f.cap; lb.classList.add('on'); };
+  $('#gallery').appendChild(b);
+});
+lb.onclick = () => lb.classList.remove('on');
+document.addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('on'));
+
+/* alasan */
+let seen = new Set();
+const total = CONFIG.alasan.length;
+$('#count').textContent = `0 dari ${total} terbuka`;
+CONFIG.alasan.forEach((r, i) => {
+  const s = document.createElement('button');
+  s.className = 'star'; s.textContent = i + 1; s.setAttribute('aria-label', 'Alasan ' + (i + 1));
+  s.onclick = () => {
+    $('#reason').textContent = r; s.classList.add('seen'); seen.add(i);
+    $('#count').textContent = seen.size === total ? 'Semua terbuka. Tapi sebenarnya alasannya nggak ada habisnya. 💗' : `${seen.size} dari ${total} terbuka`;
+  };
+  $('#stars').appendChild(s);
+});
+
+/* langit kunang-kunang */
+const sky = $('#sky'), sx = sky.getContext('2d'); let W, H, flies = [];
+function resize(){ W = sky.width = innerWidth; H = sky.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+for (let i = 0; i < 55; i++) flies.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2+.6,s:Math.random()*.4+.1,p:Math.random()*6,c:['#ffd9a0','#f2a7c3','#b9a6ff'][i%3]});
+(function loop(t){
+  sx.clearRect(0,0,W,H);
+  flies.forEach(f => {
+    f.y -= f.s; f.x += Math.sin(t/1500 + f.p) * .4;
+    if (f.y < -10) { f.y = H + 10; f.x = Math.random() * W; }
+    sx.globalAlpha = .35 + .55 * Math.abs(Math.sin(t/900 + f.p));
+    sx.fillStyle = f.c; sx.shadowColor = f.c; sx.shadowBlur = 14;
+    sx.beginPath(); sx.arc(f.x % W, f.y, f.r, 0, 7); sx.fill();
+  });
+  requestAnimationFrame(loop);
+})(0);
+
+/* konfeti */
+const cf = $('#confetti'), cx = cf.getContext('2d'); let bits = [];
+function burst(){
+  cf.width = innerWidth; cf.height = innerHeight;
+  for (let i = 0; i < 160; i++) bits.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,g:.28,w:Math.random()*8+4,h:Math.random()*5+3,a:Math.random()*6,va:(Math.random()-.5)*.4,c:['#ffd9a0','#f2a7c3','#b9a6ff','#fff'][i%4],l:260});
+  if (bits.length === 160) tick();
+}
+function tick(){
+  cx.clearRect(0,0,cf.width,cf.height);
+  bits = bits.filter(b => b.l-- > 0);
+  bits.forEach(b => { b.vy += b.g; b.x += b.vx; b.y += b.vy; b.a += b.va; cx.save(); cx.translate(b.x,b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.globalAlpha = Math.min(1, b.l/60); cx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cx.restore(); });
+  if (bits.length) requestAnimationFrame(tick); else cx.clearRect(0,0,cf.width,cf.height);
+}
+
+/* buka & tiup lilin */
+const audio = CONFIG.musik ? new Audio(CONFIG.musik) : null;
+if (audio) { audio.loop = true; $('#music').style.display = 'block'; $('#music').onclick = () => audio.paused ? audio.play() : audio.pause(); }
+$('#open').onclick = () => { $('#cover').classList.add('gone'); burst(); audio && audio.play().catch(()=>{}); };
+$('#blow').onclick = () => {
+  $('#candles').classList.add('out'); $('#wish').classList.add('on'); burst();
+  $('#blow').textContent = 'Semoga terkabul 💫'; $('#blow').disabled = true;
+};
+</script>
+</body>
+</html>
